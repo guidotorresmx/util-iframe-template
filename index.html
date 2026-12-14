@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Update page title & description -->
+    <title>Utility Template | guidotorres.mx</title>
+    <meta
+      name="description"
+      content="Standalone & iframe-ready developer utility for guidotorres.mx/tools/."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/util.css" />
+    <script defer src="./js/embed-bridge.js"></script>
+    <script defer src="./js/app.js"></script>
+  </head>
+  <body>
+    <main class="util-wrap util-stack">
+      <header class="util-header">
+        <div>
+          <div class="util-badge">
+            <span class="util-dot" aria-hidden="true"></span>
+            <!-- TODO: Update category badge -->
+            <span>Category · Util</span>
+          </div>
+          <h1 class="util-title">
+            <!-- TODO: Update utility title -->
+            Utility <span class="text-gradient">Template</span>
+          </h1>
+          <p class="util-sub">
+            <!-- TODO: Replace with a short one-line description -->
+            Standalone iframe-ready starter built for guidotorres.mx/tools/.
+          </p>
+        </div>
+
+        <a
+          class="util-home-link standalone-only"
+          href="https://www.guidotorres.mx/tools/"
+        >
+          Open in Tools Hub →
+        </a>
+      </header>
+
+      <section class="util-card">
+        <div class="util-grid-2">
+          <div class="util-field">
+            <label for="util-input">Input</label>
+            <input
+              id="util-input"
+              class="util-input"
+              type="text"
+              value="Hello guidotorres.mx!"
+              placeholder="Type something..."
+              spellcheck="false"
+            />
+          </div>
+
+          <div class="util-field">
+            <label for="util-mode">Transform Mode</label>
+            <select id="util-mode" class="util-select">
+              <option value="slug" selected>URL Slug</option>
+              <option value="upper">UPPERCASE</option>
+              <option value="lower">lowercase</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="util-presets" id="util-presets">
+          <span class="util-preset-label">Presets:</span>
+          <button
+            type="button"
+            class="util-chip is-active"
+            data-sample="Hello guidotorres.mx!"
+            data-mode="slug"
+          >
+            Slug Sample
+          </button>
+          <button
+            type="button"
+            class="util-chip"
+            data-sample="Embedded Iframe Utility"
+            data-mode="upper"
+          >
+            Uppercase
+          </button>
+          <button
+            type="button"
+            class="util-chip"
+            data-sample="Aguascalientes · Remates 2026"
+            data-mode="slug"
+          >
+            Accents → Slug
+          </button>
+        </div>
+
+        <p class="util-err" id="util-err" role="status"></p>
+      </section>
+
+      <section class="util-grid-3" aria-label="Utility output">
+        <div class="util-stat">
+          <div class="util-stat-top">
+            <span class="util-stat-label">Output</span>
+            <button type="button" class="util-copy" id="util-copy">Copy</button>
+          </div>
+          <div class="util-stat-val util-stat-val--coral" id="util-output">—</div>
+        </div>
+
+        <div class="util-stat">
+          <div class="util-stat-top">
+            <span class="util-stat-label">Length</span>
+          </div>
+          <div class="util-stat-val util-stat-val--violet" id="util-meta-length">—</div>
+        </div>
+
+        <div class="util-stat">
+          <div class="util-stat-top">
+            <span class="util-stat-label">Active Mode</span>
+          </div>
+          <div class="util-stat-val" id="util-meta-mode">—</div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

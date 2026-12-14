@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Iframe Embed Preview | guidotorres.mx/tools/ simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/util.css" />
+    <style>
+      .preview-shell {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 32px 20px 56px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .preview-stage {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .preview-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .preview-meta {
+        font-family: var(--font-mono);
+        font-size: 0.76rem;
+        color: var(--text-secondary);
+      }
+
+      .preview-iframe {
+        width: 100%;
+        min-height: 420px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="preview-shell">
+      <header class="util-header">
+        <div>
+          <div class="util-badge">
+            <span class="util-dot" aria-hidden="true"></span>
+            <span>Local Host Simulator · guidotorres.mx/tools/</span>
+          </div>
+          <h1 class="util-title">
+            Iframe <span class="text-gradient">Embed Preview</span>
+          </h1>
+          <p class="util-sub">
+            Simulates embedding <code>./index.html?embed=1</code> inside
+            <code>guidotorres.mx/tools/</code> and verifies
+            <code>util-resize</code> height messages.
+          </p>
+        </div>
+        <a class="util-home-link" href="./index.html">Open standalone ↗</a>
+      </header>
+
+      <section class="util-card preview-stage">
+        <div class="preview-bar">
+          <span class="preview-meta" id="preview-status">
+            Waiting for <code>util-resize</code> postMessage...
+          </span>
+          <span class="preview-meta" id="preview-height">height: auto</span>
+        </div>
+        <iframe
+          id="util-frame"
+          class="preview-iframe"
+          src="./index.html?embed=1"
+          title="Embedded utility preview"
+          allow="clipboard-write"
+        ></iframe>
+      </section>
+    </main>
+
+    <script>
+      const frameEl = document.getElementById("util-frame");
+      const statusEl = document.getElementById("preview-status");
+      const heightEl = document.getElementById("preview-height");
+
+      window.addEventListener("message", (event) => {
+        if (
+          event.data &&
+          event.data.type === "util-resize" &&
+          typeof event.data.height === "number"
+        ) {
+          const nextHeight = Math.max(360, event.data.height + 16);
+          frameEl.style.height = `${nextHeight}px`;
+          statusEl.textContent = `Connected · util-resize received (id: "${event.data.id || "unknown"}")`;
+          heightEl.textContent = `height: ${nextHeight}px`;
+        }
+      });
+    </script>
+  </body>
+</html>
