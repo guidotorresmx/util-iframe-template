@@ -5,8 +5,8 @@ GitHub template repository for creating standalone, iframe-ready developer utili
 ## What's Included
 
 - **`index.html`** — Standalone + iframe-ready starter page (`?embed=1` transparent mode).
-- **`css/util.css`** — Shared dark-glass design system matching `guidotorres.mx` (`#07080d`, `#f58a78` coral, `#9477f5` violet, `Space Grotesk` / `Inter` / `JetBrains Mono`).
-- **`js/embed-bridge.js`** — Automatic `ResizeObserver` iframe height bridge sending `{ type: "util-resize", id, height }` to the parent `/tools/` page, plus clipboard helper.
+- **`css/util.css`** — Imports the canonical `guidotorres.mx` design system (`https://www.guidotorres.mx/css/tokens.css` + `ui.css`) with space for utility-specific overrides.
+- **Canonical embed bridge** — Loads `https://www.guidotorres.mx/js/embed-bridge.js` (`window.UtilEmbed`) for automatic `ResizeObserver` iframe resizing (`util-resize`) and clipboard helpers.
 - **`js/app.js`** — Starter interactive logic wired to `window.UtilEmbed`.
 - **`embed-preview.html`** — Local host simulator that tests `?embed=1` transparency and `util-resize` `postMessage` events before deploying.
 - **`.nojekyll`** — Ensures GitHub Pages serves static files directly.
